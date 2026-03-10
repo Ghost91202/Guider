@@ -60,6 +60,7 @@ app.use('/api/users', require('../routes/users'));
 app.use('/api/search', require('../routes/candidateSearch'));
 app.use('/api/recruiter', require('../routes/recruiterDashboard'));
 app.use('/api/ats', require('../routes/ats'));
+app.use('/api/interview-invites', require('../routes/interviewInvites'));
 app.use('/api/subscription', require('../routes/subscription'));
 app.use('/api/trial', require('../routes/trial'));
 app.use('/api/candidate-dashboard', require('../routes/candidateDashboard'));

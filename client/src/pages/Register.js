@@ -56,19 +56,17 @@ function Register({ setUser }) {
       localStorage.setItem('user', JSON.stringify(res.data.user));
       setUser(res.data.user);
 
-      // Activate trial for new users
-      try {
-        await axios.post(
-          'http://localhost:5000/api/trial/activate',
-          {},
-          { headers: { Authorization: `Bearer ${res.data.token}` } }
-        );
-      } catch (trialError) {
-        console.warn('Trial activation failed:', trialError.response?.data || trialError.message);
-        // Don't block registration if trial activation fails
-      }
-
-      navigate('/candidate-dashboard');
+      // Redirect based on role AFTER state update completes (use Promise to ensure timing)
+      Promise.resolve().then(() => {
+        if (res.data.user.role === 'recruiter') {
+          navigate('/recruiter');
+        } else if (res.data.user.role === 'admin') {
+          navigate('/admin/dashboard');
+        } else {
+          // Jobseeker/candidate role
+          navigate('/candidate-dashboard');
+        }
+      });
     } catch (err) {
       console.error('Registration error:', err.response?.data || err.message);
       setErrors({ submit: err.response?.data?.message || 'Registration failed' });
@@ -84,18 +82,16 @@ function Register({ setUser }) {
       localStorage.setItem('user', JSON.stringify(res.data.user));
       setUser(res.data.user);
 
-      // Activate trial for new users
-      try {
-        await axios.post(
-          'http://localhost:5000/api/trial/activate',
-          {},
-          { headers: { Authorization: `Bearer ${res.data.token}` } }
-        );
-      } catch (trialError) {
-        console.warn('Trial activation failed:', trialError.response?.data || trialError.message);
-      }
-
-      navigate('/candidate-dashboard');
+      // Redirect based on role AFTER state update completes (use Promise to ensure timing)
+      Promise.resolve().then(() => {
+        if (res.data.user.role === 'recruiter') {
+          navigate('/recruiter');
+        } else if (res.data.user.role === 'admin') {
+          navigate('/admin/dashboard');
+        } else {
+          navigate('/candidate-dashboard');
+        }
+      });
     } catch (err) {
       console.error(`${provider} login error:`, err.response?.data || err.message);
       setErrors({ submit: err.response?.data?.message || `${provider} login failed` });

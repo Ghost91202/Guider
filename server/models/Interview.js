@@ -53,7 +53,18 @@ const interviewSchema = new mongoose.Schema({
   // Candidate Response
   candidateConfirmed: { type: Boolean, default: false },
   candidateConfirmedAt: Date,
-  candidateResponse: String,
+  candidateResponse: { type: String, enum: ['pending', 'accepted', 'rejected'], default: 'pending' },
+
+  // Reschedule Request
+  rescheduleRequest: {
+    originalDate: Date,
+    originalTime: String,
+    proposedDate: Date,
+    proposedTime: String,
+    reason: String,
+    requestedAt: Date,
+    status: { type: String, enum: ['pending', 'approved', 'rejected'], default: 'pending' }
+  },
 
   // Interview Feedback
   overallFeedback: String,

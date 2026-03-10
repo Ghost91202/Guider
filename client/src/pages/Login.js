@@ -62,9 +62,17 @@ function Login({ setUser }) {
         localStorage.setItem('token', res.data.token);
         localStorage.setItem('user', JSON.stringify(res.data.user));
         setUser(res.data.user);
-        if (res.data.user.role === 'recruiter') navigate('/recruiter');
-        else if (res.data.user.role === 'admin') navigate('/admin/dashboard');
-        else navigate('/choose-dashboard');
+        // Redirect based on role AFTER state update completes (use Promise to ensure timing)
+        Promise.resolve().then(() => {
+          if (res.data.user.role === 'recruiter') {
+            navigate('/recruiter');
+          } else if (res.data.user.role === 'admin') {
+            navigate('/admin/dashboard');
+          } else {
+            // Jobseeker/candidate role
+            navigate('/candidate-dashboard');
+          }
+        });
       }
     } catch (err) {
       console.error('Login error:', err.response?.data || err.message);
@@ -80,7 +88,16 @@ function Login({ setUser }) {
       localStorage.setItem('token', res.data.token);
       localStorage.setItem('user', JSON.stringify(res.data.user));
       setUser(res.data.user);
-      navigate('/choose-dashboard');
+      // Redirect based on role AFTER state update completes (use Promise to ensure timing)
+      Promise.resolve().then(() => {
+        if (res.data.user.role === 'recruiter') {
+          navigate('/recruiter');
+        } else if (res.data.user.role === 'admin') {
+          navigate('/admin/dashboard');
+        } else {
+          navigate('/candidate-dashboard');
+        }
+      });
     } catch (err) {
       console.error(`${provider} login error:`, err.response?.data || err.message);
       setErrors({ submit: err.response?.data?.message || `${provider} login failed` });

@@ -48,6 +48,7 @@ import InterviewQuestionLibrary from './pages/InterviewQuestionLibrary';
 import CodingPractice from './pages/CodingPractice';
 import MockInterviews from './pages/MockInterviews';
 import PerformanceTracker from './pages/PerformanceTracker';
+import InterviewInvites from './pages/InterviewInvites';
 // Admin imports
 import AdminLogin from './pages/Admin/AdminLogin';
 import AdminDashboard from './pages/Admin/AdminDashboard';
@@ -424,6 +425,16 @@ function RouterContent({ user, setUser }) {
           element={
             <ProtectedRoute user={user} requiredRole="jobseeker">
               <Layout user={user} setUser={setUser}><JobTrackerPage /></Layout>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Interview Invites for candidates */}
+        <Route
+          path="/interview-invites"
+          element={
+            <ProtectedRoute user={user} requiredRole="jobseeker">
+              <Layout user={user} setUser={setUser}><InterviewInvites /></Layout>
             </ProtectedRoute>
           }
         />

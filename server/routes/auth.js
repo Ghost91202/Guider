@@ -28,8 +28,35 @@ router.post('/register', async (req, res) => {
     user = await User.findOne({ phone });
     if (user) return res.status(400).json({ message: 'Phone number already registered' });
 
-    // Create new user (force jobseeker role, no admin registration via API)
-    user = new User({ name, email, phone, password, role: 'jobseeker', oauthProvider: 'local' });
+    // Validate role - allow jobseeker and recruiter, enforce jobseeker only for default
+    const allowedRoles = ['jobseeker', 'recruiter'];
+    const userRole = role && allowedRoles.includes(role) ? role : 'jobseeker';
+
+    // Create new user with selected role
+    user = new User({
+      name,
+      email,
+      phone,
+      password,
+      role: userRole,
+      oauthProvider: 'local'
+    });
+
+    // If recruiter, create/assign a default company
+    if (userRole === 'recruiter') {
+      const Company = require('../models/Company');
+      let company = await Company.findOne({ name: name + "'s Company" });
+      if (!company) {
+        company = new Company({
+          name: name + "'s Company",
+          website: ''
+        });
+        await company.save();
+      }
+      user.company = company._id;
+      user.companyName = company.name;
+    }
+
     await user.save();
 
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET || 'secret', { expiresIn: '7d' });

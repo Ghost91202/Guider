@@ -842,7 +842,20 @@ router.patch('/recruiter/interview/:interviewId/feedback', verifyToken, async (r
 // Cancel an interview
 router.delete('/recruiter/interview/:interviewId/cancel', verifyToken, async (req, res) => {
   try {
+    console.log('\n[CANCEL INTERVIEW] Starting cancellation process');
+    console.log(`  → Interview ID: ${req.params.interviewId}`);
+    console.log(`  → req.userId exists: ${!!req.userId}`);
+    console.log(`  → req.userId value: ${req.userId}`);
+    console.log(`  → req.user exists: ${!!req.user}`);
+    console.log(`  → req.user?.role: ${req.user?.role}`);
+
+    if (!req.userId) {
+      console.log('  ❌ FAILED: req.userId not set by auth middleware');
+      return res.status(401).json({ message: 'Authorization failed - no user ID' });
+    }
+
     if (!req.user || req.user.role !== 'recruiter') {
+      console.log('  ❌ FAILED: Not a recruiter');
       return res.status(403).json({ message: 'Only recruiters can access this' });
     }
 
@@ -850,19 +863,40 @@ router.delete('/recruiter/interview/:interviewId/cancel', verifyToken, async (re
 
     const interview = await Interview.findById(req.params.interviewId);
     if (!interview) {
+      console.log('  ❌ FAILED: Interview not found');
       return res.status(404).json({ message: 'Interview not found' });
     }
 
-    // authorization: recruiter must own this interview
-    if (interview.recruiterId.toString() !== req.userId) {
+    console.log(`  → Interview found`);
+    console.log(`  → Interview recruiterId: ${interview.recruiterId}`);
+    console.log(`  → Interview recruiterId (toString): ${interview.recruiterId?.toString()}`);
+    console.log(`  → req.userId (toString): ${req.userId?.toString()}`);
+    console.log(`  → IDs match: ${interview.recruiterId?.toString() === req.userId?.toString()}`);
+
+    // authorization: recruiter must own this interview OR recruiter is in same company
+    const recruiter = await User.findById(req.userId);
+    const job = await Job.findById(interview.jobId);
+
+    const isOwner = interview.recruiterId?.toString() === req.userId?.toString();
+    const isCompanyRecruiter = job && recruiter && job.company?.toString() === recruiter.company?.toString();
+
+    console.log(`  → Is owner: ${isOwner}`);
+    console.log(`  → Is company recruiter: ${isCompanyRecruiter}`);
+
+    if (!isOwner && !isCompanyRecruiter) {
+      console.log('  ❌ FAILED: Authorization check failed');
       return res.status(403).json({ message: 'Unauthorized' });
     }
+
+    console.log('  ✅ Authorization passed');
 
     // update interview status and store cancellation reason
     interview.status = 'cancelled';
     interview.cancellationReason = cancellationReason || 'Interview cancelled';
     interview.cancelledAt = new Date();
     await interview.save();
+
+    console.log('  ✅ Interview cancelled successfully');
 
     // notify candidate (placeholder)
     try {
