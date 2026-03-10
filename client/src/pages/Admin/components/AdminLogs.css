@@ -1,0 +1,265 @@
+/* ============================================
+   ADMIN LOGS CONTAINER
+   ============================================ */
+
+.admin-logs-container {
+	max-width: 1000px;
+	margin: 0 auto;
+}
+
+.logs-header {
+	margin-bottom: 30px;
+}
+
+.logs-header h2 {
+	font-size: 22px;
+	font-weight: 600;
+	color: #1a202c;
+	margin: 0 0 5px 0;
+}
+
+.logs-header p {
+	font-size: 14px;
+	color: #718096;
+	margin: 0;
+}
+
+/* ============================================
+   LOGS TIMELINE
+   ============================================ */
+
+.logs-timeline {
+	position: relative;
+}
+
+.logs-timeline::before {
+	content: '';
+	position: absolute;
+	left: 30px;
+	top: 0;
+	bottom: 0;
+	width: 2px;
+	background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+}
+
+.log-entry {
+	margin-bottom: 20px;
+	position: relative;
+}
+
+.log-time {
+	position: absolute;
+	left: 10px;
+	top: 15px;
+	width: 40px;
+	height: 40px;
+	background: white;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 12px;
+	color: #667eea;
+	font-weight: 600;
+	border: 3px solid white;
+	box-shadow: 0 0 0 2px #667eea;
+	z-index: 2;
+}
+
+.log-content {
+	margin-left: 80px;
+}
+
+.log-action {
+	background: white;
+	border-radius: 8px;
+	padding: 20px;
+	border-left: 4px solid #667eea;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+	transition: all 0.2s ease;
+}
+
+.log-action:hover {
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+	transform: translateX(4px);
+}
+
+.action-header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.action-icon {
+	font-size: 20px;
+}
+
+.action-text {
+	font-weight: 600;
+	color: #1a202c;
+	font-size: 14px;
+	flex: 1;
+}
+
+.action-admin {
+	background-color: #edf2f7;
+	color: #2d3748;
+	padding: 4px 10px;
+	border-radius: 12px;
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.action-details {
+	font-size: 13px;
+	color: #4a5568;
+}
+
+.detail-item {
+	display: flex;
+	gap: 8px;
+	padding: 6px 0;
+	border-top: 1px solid #edf2f7;
+	padding-top: 12px;
+}
+
+.detail-item:first-of-type {
+	border-top: none;
+	padding-top: 0;
+}
+
+.detail-label {
+	font-weight: 600;
+	color: #2d3748;
+	min-width: 60px;
+}
+
+.detail-value {
+	color: #4a5568;
+	word-break: break-all;
+	font-family: 'Monaco', 'Menlo', monospace;
+	font-size: 12px;
+}
+
+/* ============================================
+   MESSAGES
+   ============================================ */
+
+.loading-message,
+.empty-message {
+	text-align: center;
+	padding: 60px 20px;
+	color: #718096;
+	font-size: 16px;
+}
+
+.error-notification {
+	background-color: #fed7d7;
+	color: #c53030;
+	padding: 15px 20px;
+	border-radius: 8px;
+	margin-bottom: 20px;
+	font-weight: 500;
+}
+
+/* ============================================
+   PAGINATION
+   ============================================ */
+
+.pagination-container {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 20px;
+	background-color: white;
+	border-radius: 8px;
+	margin-top: 30px;
+	font-size: 14px;
+	color: #4a5568;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.pagination {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+}
+
+.pagination button {
+	padding: 8px 12px;
+	border: 1px solid #cbd5e0;
+	background-color: white;
+	border-radius: 6px;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 500;
+	transition: all 0.2s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+	background-color: #667eea;
+	color: white;
+	border-color: #667eea;
+}
+
+.pagination button:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.page-info {
+	font-weight: 600;
+	color: #2d3748;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+	.logs-timeline::before {
+		left: 15px;
+	}
+
+	.log-time {
+		left: 0;
+		width: 30px;
+		height: 30px;
+		font-size: 10px;
+	}
+
+	.log-content {
+		margin-left: 50px;
+	}
+
+	.log-action {
+		padding: 15px;
+	}
+
+	.action-header {
+		flex-wrap: wrap;
+	}
+
+	.action-text {
+		flex-basis: 100%;
+	}
+
+	.detail-item {
+		flex-direction: column;
+	}
+
+	.detail-label {
+		min-width: auto;
+	}
+
+	.pagination-container {
+		flex-direction: column;
+		gap: 15px;
+		text-align: center;
+	}
+
+	.pagination {
+		justify-content: center;
+	}
+}

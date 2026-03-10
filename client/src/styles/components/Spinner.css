@@ -1,0 +1,134 @@
+/* Spinner Component Styles */
+
+.spinner-container {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-md);
+}
+
+.spinner {
+	stroke: currentColor;
+	animation: spinAnimation 1s linear infinite;
+}
+
+@keyframes spinAnimation {
+	0% {
+		transform: rotate(0deg);
+	}
+
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+/* Size Variants */
+.spinner-size-sm {
+	width: 24px;
+	height: 24px;
+}
+
+.spinner-size-md {
+	width: 40px;
+	height: 40px;
+}
+
+.spinner-size-lg {
+	width: 56px;
+	height: 56px;
+}
+
+.spinner-size-xl {
+	width: 72px;
+	height: 72px;
+}
+
+/* Color Variants */
+
+/* Default Spinner */
+.spinner-default {
+	color: var(--text-secondary);
+	stroke: var(--text-secondary);
+}
+
+/* Accent Spinner (MongoDB Green) */
+.spinner-accent {
+	color: var(--color-mongo);
+	stroke: var(--color-mongo);
+}
+
+/* Success Spinner */
+.spinner-success {
+	color: var(--color-success);
+	stroke: var(--color-success);
+}
+
+/* Error Spinner */
+.spinner-error {
+	color: var(--color-error);
+	stroke: var(--color-error);
+}
+
+/* Spinner Text */
+.spinner-text {
+	font-size: var(--text-body-sm);
+	color: var(--text-secondary);
+	margin: 0;
+	text-align: center;
+}
+
+/* Overlay Spinner (Fixed positioning) */
+.spinner-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: rgba(0, 0, 0, 0.5);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 9999;
+}
+
+/* Inline Spinner (For loading states within components) */
+.spinner-inline {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* Loading Bar (Alternate animation) */
+@keyframes pulse {
+
+	0%,
+	100% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0.4;
+	}
+}
+
+.spinner-pulse {
+	animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Bounce Animation */
+@keyframes bounce {
+
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+
+	50% {
+		transform: translateY(-10px);
+	}
+}
+
+.spinner-bounce {
+	animation: bounce 1s ease-in-out infinite;
+}

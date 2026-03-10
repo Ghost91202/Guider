@@ -1,0 +1,726 @@
+/* ============ TIMELINE VIEW ============ */
+.timeline-view {
+	padding: 24px;
+	background: white;
+	border-radius: 12px;
+}
+
+.timeline-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 24px;
+	padding-bottom: 12px;
+	border-bottom: 2px solid #e5e7eb;
+}
+
+.timeline-header h3 {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 600;
+	color: #1f2937;
+}
+
+.timeline-info {
+	font-size: 13px;
+	color: #6b7280;
+	background: #f3f4f6;
+	padding: 4px 10px;
+	border-radius: 4px;
+}
+
+.timeline-container {
+	position: relative;
+	padding-left: 24px;
+}
+
+.timeline-container::before {
+	content: '';
+	position: absolute;
+	left: 8px;
+	top: 0;
+	bottom: 0;
+	width: 2px;
+	background: linear-gradient(180deg, #0ea5e9 0%, #06b6d4 50%, #10b981 100%);
+}
+
+.timeline-item {
+	margin-bottom: 32px;
+	padding-bottom: 32px;
+	position: relative;
+}
+
+.timeline-item:last-child {
+	margin-bottom: 0;
+	padding-bottom: 0;
+}
+
+.timeline-marker {
+	position: absolute;
+	left: -31px;
+	top: 0;
+	width: 20px;
+	height: 20px;
+	background: white;
+	border: 3px solid #0ea5e9;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 10px;
+}
+
+.timeline-item.completed .timeline-marker {
+	background: #10b981;
+	border-color: #10b981;
+}
+
+.timeline-item.in_progress .timeline-marker {
+	background: #0ea5e9;
+	border-color: #0284c7;
+	animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+	0%,
+	100% {
+		box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.4);
+	}
+
+	50% {
+		box-shadow: 0 0 0 6px rgba(14, 165, 233, 0);
+	}
+}
+
+.marker-icon {
+	color: white;
+	font-weight: bold;
+}
+
+.marker-circle {
+	width: 8px;
+	height: 8px;
+	background: #d1d5db;
+	border-radius: 50%;
+}
+
+.timeline-content {
+	background: #f9fafb;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	padding: 16px;
+	transition: all 0.3s;
+}
+
+.timeline-item.completed .timeline-content {
+	background: #f0fdf4;
+	border-color: #dcfce7;
+}
+
+.timeline-content:hover {
+	border-color: #0ea5e9;
+	box-shadow: 0 4px 12px rgba(14, 165, 233, 0.1);
+}
+
+.timeline-stage-header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 8px;
+}
+
+.timeline-stage-header h4 {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+	color: #1f2937;
+}
+
+.difficulty-badge {
+	font-size: 11px;
+	padding: 4px 8px;
+	border-radius: 4px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.difficulty-badge.beginner {
+	background: #dcfce7;
+	color: #166534;
+}
+
+.difficulty-badge.intermediate {
+	background: #fef08a;
+	color: #713f12;
+}
+
+.difficulty-badge.advanced {
+	background: #fee2e2;
+	color: #991b1b;
+}
+
+.difficulty-badge.expert {
+	background: #f3e8ff;
+	color: #6b21a8;
+}
+
+.timeline-content>p {
+	margin: 0 0 12px 0;
+	font-size: 13px;
+	color: #4b5563;
+	line-height: 1.5;
+}
+
+.progress-bar-container {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.progress-bar {
+	flex: 1;
+	height: 6px;
+	background: #e5e7eb;
+	border-radius: 3px;
+	overflow: hidden;
+}
+
+.progress-fill {
+	height: 100%;
+	background: linear-gradient(90deg, #0ea5e9 0%, #06b6d4 100%);
+	transition: width 0.3s;
+}
+
+.progress-text {
+	font-size: 12px;
+	color: #6b7280;
+	font-weight: 600;
+	min-width: 35px;
+	text-align: right;
+}
+
+.timeline-details {
+	display: flex;
+	gap: 16px;
+	font-size: 13px;
+	color: #6b7280;
+}
+
+.detail-item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.detail-icon {
+	width: 14px;
+	height: 14px;
+}
+
+.skill-count {
+	background: #f3f4f6;
+	padding: 2px 6px;
+	border-radius: 3px;
+}
+
+.timeline-connector {
+	position: absolute;
+	left: 0;
+	top: 100%;
+	width: 1px;
+	height: 8px;
+	background: #e5e7eb;
+}
+
+/* ============ MINDMAP VIEW ============ */
+.mindmap-view {
+	padding: 24px;
+	background: white;
+	border-radius: 12px;
+	overflow-x: auto;
+}
+
+.mindmap-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 24px;
+	padding-bottom: 12px;
+	border-bottom: 2px solid #e5e7eb;
+}
+
+.mindmap-header h3 {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 600;
+	color: #1f2937;
+}
+
+.mindmap-info {
+	font-size: 13px;
+	color: #6b7280;
+	background: #f3f4f6;
+	padding: 4px 10px;
+	border-radius: 4px;
+}
+
+.mindmap-container {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+	min-height: 400px;
+}
+
+.mindmap-node {
+	margin-bottom: 16px;
+}
+
+.mindmap-node-content {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.mindmap-expand-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	background: transparent;
+	border: none;
+	cursor: pointer;
+	color: #6b7280;
+	transition: all 0.2s;
+	flex-shrink: 0;
+}
+
+.mindmap-expand-btn:hover:not(.no-children) {
+	color: #0ea5e9;
+	transform: scale(1.1);
+}
+
+.mindmap-expand-btn.no-children {
+	opacity: 0;
+	cursor: default;
+}
+
+.expand-icon {
+	transition: transform 0.3s;
+}
+
+.expand-icon.expanded {
+	transform: rotate(180deg);
+}
+
+.mindmap-node-card {
+	flex: 1;
+	min-width: 140px;
+	padding: 12px;
+	border: 2px solid #e5e7eb;
+	border-radius: 8px;
+	background: white;
+	transition: all 0.3s;
+	cursor: pointer;
+}
+
+.mindmap-node-card:hover {
+	border-color: #0ea5e9;
+	box-shadow: 0 4px 12px rgba(14, 165, 233, 0.1);
+	transform: translateY(-2px);
+}
+
+.mindmap-node-card.difficulty-beginner {
+	border-color: #86efac;
+}
+
+.mindmap-node-card.difficulty-intermediate {
+	border-color: #fde047;
+}
+
+.mindmap-node-card.difficulty-advanced {
+	border-color: #fca5a5;
+}
+
+.mindmap-node-card.difficulty-expert {
+	border-color: #d8b4fe;
+}
+
+.mindmap-title {
+	font-weight: 600;
+	font-size: 13px;
+	color: #1f2937;
+	margin-bottom: 4px;
+}
+
+.mindmap-time {
+	font-size: 11px;
+	color: #6b7280;
+}
+
+.mindmap-children {
+	margin-left: 32px;
+	padding-left: 16px;
+	border-left: 2px solid #e5e7eb;
+}
+
+.depth-1 {
+	margin-left: 16px;
+}
+
+.depth-2 {
+	margin-left: 32px;
+}
+
+/* ============ CHECKLIST VIEW ============ */
+.checklist-view {
+	padding: 24px;
+	background: white;
+	border-radius: 12px;
+}
+
+.checklist-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 24px;
+	padding-bottom: 12px;
+	border-bottom: 2px solid #e5e7eb;
+}
+
+.checklist-header h3 {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 600;
+	color: #1f2937;
+}
+
+.checklist-filter {
+	display: flex;
+	gap: 8px;
+}
+
+.difficulty-select {
+	padding: 8px 12px;
+	border: 1px solid #d1d5db;
+	border-radius: 6px;
+	background: white;
+	font-size: 13px;
+	color: #1f2937;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.difficulty-select:hover {
+	border-color: #0ea5e9;
+}
+
+.difficulty-select:focus {
+	outline: none;
+	border-color: #0ea5e9;
+	box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+}
+
+.checklist-container {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.checklist-section {
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.section-title {
+	margin: 0 0 12px 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: #1f2937;
+	text-transform: capitalize;
+	padding-bottom: 8px;
+	border-bottom: 1px solid #e5e7eb;
+}
+
+.checklist-items {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.checklist-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px;
+	background: #f9fafb;
+	border: 1px solid #e5e7eb;
+	border-radius: 6px;
+	transition: all 0.2s;
+	cursor: pointer;
+}
+
+.checklist-item:hover {
+	background: white;
+	border-color: #0ea5e9;
+	box-shadow: 0 1px 3px rgba(14, 165, 233, 0.1);
+}
+
+.checklist-item.completed {
+	background: #f0fdf4;
+	border-color: #dcfce7;
+}
+
+.checklist-checkbox-wrapper {
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+
+.checklist-checkbox {
+	position: absolute;
+	opacity: 0;
+	cursor: pointer;
+	width: 100%;
+	height: 100%;
+}
+
+.checkbox-label {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	border: 2px solid #d1d5db;
+	border-radius: 4px;
+	cursor: pointer;
+	transition: all 0.2s;
+	background: white;
+	flex-shrink: 0;
+}
+
+.checklist-checkbox:checked+.checkbox-label {
+	background: #10b981;
+	border-color: #10b981;
+}
+
+.check-icon {
+	width: 12px;
+	height: 12px;
+	color: white;
+	opacity: 0;
+	transition: opacity 0.2s;
+}
+
+.checklist-checkbox:checked+.checkbox-label .check-icon {
+	opacity: 1;
+}
+
+.checklist-content {
+	flex: 1;
+}
+
+.checklist-title {
+	font-size: 14px;
+	font-weight: 500;
+	color: #1f2937;
+	margin-bottom: 4px;
+}
+
+.checklist-item.completed .checklist-title {
+	text-decoration: line-through;
+	color: #9ca3af;
+}
+
+.checklist-meta {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 12px;
+}
+
+.time-estimate {
+	color: #6b7280;
+}
+
+.checklist-progress {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	flex-shrink: 0;
+}
+
+.status-icon {
+	width: 20px;
+	height: 20px;
+	color: #10b981;
+}
+
+.progress-indicator {
+	width: 8px;
+	height: 8px;
+	background: #0ea5e9;
+	border-radius: 50%;
+	animation: pulse 2s infinite;
+}
+
+/* ============ SKILL DEPENDENCY VIEW ============ */
+.skill-dependency-view {
+	padding: 24px;
+	background: white;
+	border-radius: 12px;
+}
+
+.dependency-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 24px;
+	padding-bottom: 12px;
+	border-bottom: 2px solid #e5e7eb;
+}
+
+.dependency-header h3 {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 600;
+	color: #1f2937;
+}
+
+.dependency-info {
+	font-size: 13px;
+	color: #6b7280;
+	background: #f3f4f6;
+	padding: 4px 10px;
+	border-radius: 4px;
+}
+
+.dependency-container {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 20px;
+}
+
+.dependency-node {
+	background: #f9fafb;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	padding: 16px;
+	transition: all 0.3s;
+}
+
+.dependency-node:hover {
+	border-color: #0ea5e9;
+	box-shadow: 0 4px 12px rgba(14, 165, 233, 0.1);
+}
+
+.prerequisite-section,
+.dependent-section {
+	margin-bottom: 16px;
+}
+
+.section-label {
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	color: #6b7280;
+	margin-bottom: 8px;
+	letter-spacing: 0.5px;
+}
+
+.related-skills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.related-skill-badge {
+	display: inline-block;
+	padding: 4px 8px;
+	background: white;
+	border: 1px solid #d1d5db;
+	border-radius: 4px;
+	font-size: 12px;
+	color: #4b5563;
+	white-space: nowrap;
+	transition: all 0.2s;
+}
+
+.related-skill-badge:hover {
+	border-color: #0ea5e9;
+	color: #0ea5e9;
+}
+
+.main-skill-node {
+	background: white;
+	border: 2px solid #0ea5e9;
+	border-radius: 6px;
+	padding: 12px;
+	text-align: center;
+	margin: 12px 0;
+}
+
+.main-skill-node.difficulty-beginner {
+	border-color: #10b981;
+}
+
+.main-skill-node.difficulty-intermediate {
+	border-color: #f59e0b;
+}
+
+.main-skill-node.difficulty-advanced {
+	border-color: #ef4444;
+}
+
+.main-skill-node.difficulty-expert {
+	border-color: #8b5cf6;
+}
+
+.skill-title {
+	font-weight: 600;
+	font-size: 14px;
+	color: #1f2937;
+	margin-bottom: 6px;
+}
+
+.skill-details {
+	display: flex;
+	justify-content: center;
+	gap: 12px;
+	font-size: 11px;
+	color: #6b7280;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+	.timeline-view,
+	.mindmap-view,
+	.checklist-view,
+	.skill-dependency-view {
+		padding: 16px;
+	}
+
+	.mindmap-container {
+		gap: 16px;
+	}
+
+	.dependency-container {
+		grid-template-columns: 1fr;
+	}
+
+	.timeline-header,
+	.mindmap-header,
+	.checklist-header,
+	.dependency-header {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 12px;
+	}
+}

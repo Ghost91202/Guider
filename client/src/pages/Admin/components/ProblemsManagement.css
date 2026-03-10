@@ -1,0 +1,412 @@
+/* ============================================
+   MANAGEMENT CONTAINER STYLES
+   ============================================ */
+
+.management-container {
+	max-width: 1400px;
+	margin: 0 auto;
+}
+
+.management-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 25px;
+}
+
+.management-header h2 {
+	font-size: 22px;
+	font-weight: 600;
+	color: #1a202c;
+	margin: 0;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.btn-primary,
+.btn-success,
+.btn-edit,
+.btn-delete,
+.btn-cancel {
+	padding: 10px 16px;
+	border: none;
+	border-radius: 6px;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 500;
+	transition: all 0.2s ease;
+}
+
+.btn-primary {
+	background-color: #667eea;
+	color: white;
+}
+
+.btn-primary:hover {
+	background-color: #5568d3;
+	transform: translateY(-2px);
+	box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.btn-success {
+	background-color: #48bb78;
+	color: white;
+}
+
+.btn-success:hover {
+	background-color: #38a169;
+}
+
+.btn-edit {
+	background-color: #4299e1;
+	color: white;
+	padding: 6px 12px;
+	font-size: 13px;
+}
+
+.btn-edit:hover {
+	background-color: #3182ce;
+}
+
+.btn-delete {
+	background-color: #f56565;
+	color: white;
+	padding: 6px 12px;
+	font-size: 13px;
+}
+
+.btn-delete:hover {
+	background-color: #e53e3e;
+}
+
+.btn-cancel {
+	background-color: #cbd5e0;
+	color: #2d3748;
+}
+
+.btn-cancel:hover {
+	background-color: #a0aec0;
+}
+
+/* ============================================
+   FORM STYLES
+   ============================================ */
+
+.form-container {
+	background: white;
+	border-radius: 10px;
+	padding: 25px;
+	margin-bottom: 25px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+	border: 1px solid #e2e8f0;
+}
+
+.form-container h3 {
+	font-size: 18px;
+	font-weight: 600;
+	color: #1a202c;
+	margin-top: 0;
+	margin-bottom: 20px;
+}
+
+.admin-form {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.form-group {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.form-group label {
+	font-size: 14px;
+	font-weight: 600;
+	color: #2d3748;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+	padding: 10px 12px;
+	border: 1px solid #cbd5e0;
+	border-radius: 6px;
+	font-size: 14px;
+	font-family: inherit;
+	transition: all 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+	outline: none;
+	border-color: #667eea;
+	box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-row {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+	gap: 20px;
+}
+
+.form-actions {
+	display: flex;
+	gap: 12px;
+	justify-content: flex-start;
+}
+
+/* ============================================
+   FILTERS
+   ============================================ */
+
+.filters-container {
+	display: flex;
+	gap: 12px;
+	margin-bottom: 20px;
+	flex-wrap: wrap;
+}
+
+.filter-input,
+.filter-select {
+	padding: 10px 12px;
+	border: 1px solid #cbd5e0;
+	border-radius: 6px;
+	font-size: 14px;
+	font-family: inherit;
+	background-color: white;
+	min-width: 200px;
+}
+
+.filter-input:focus,
+.filter-select:focus {
+	outline: none;
+	border-color: #667eea;
+	box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* ============================================
+   TABLE STYLES
+   ============================================ */
+
+.table-responsive {
+	overflow-x: auto;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+	margin-bottom: 20px;
+}
+
+.admin-table {
+	width: 100%;
+	border-collapse: collapse;
+	background-color: white;
+}
+
+.admin-table thead {
+	background-color: #f7fafc;
+	border-bottom: 2px solid #e2e8f0;
+}
+
+.admin-table th {
+	padding: 12px 15px;
+	text-align: left;
+	font-size: 13px;
+	font-weight: 600;
+	color: #2d3748;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.admin-table tbody tr {
+	border-bottom: 1px solid #e2e8f0;
+	transition: all 0.2s ease;
+}
+
+.admin-table tbody tr:hover {
+	background-color: #f7fafc;
+}
+
+.admin-table td {
+	padding: 12px 15px;
+	font-size: 14px;
+	color: #4a5568;
+}
+
+.title-cell {
+	font-weight: 500;
+	color: #1a202c;
+	max-width: 200px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.actions-cell {
+	display: flex;
+	gap: 8px;
+}
+
+/* ============================================
+   BADGES
+   ============================================ */
+
+.difficulty-badge {
+	padding: 4px 10px;
+	border-radius: 20px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.difficulty-badge.easy {
+	background-color: #c6f6d5;
+	color: #22543d;
+}
+
+.difficulty-badge.medium {
+	background-color: #feebc8;
+	color: #7c2d12;
+}
+
+.difficulty-badge.hard {
+	background-color: #fed7d7;
+	color: #742a2a;
+}
+
+/* ============================================
+   PAGINATION
+   ============================================ */
+
+.pagination-container {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 15px;
+	background-color: white;
+	border-radius: 8px;
+	font-size: 14px;
+	color: #4a5568;
+}
+
+.pagination {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+}
+
+.pagination button {
+	padding: 8px 12px;
+	border: 1px solid #cbd5e0;
+	background-color: white;
+	border-radius: 6px;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 500;
+	transition: all 0.2s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+	background-color: #667eea;
+	color: white;
+	border-color: #667eea;
+}
+
+.pagination button:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.page-info {
+	font-weight: 600;
+	color: #2d3748;
+}
+
+/* ============================================
+   MESSAGES
+   ============================================ */
+
+.loading-message,
+.empty-message {
+	text-align: center;
+	padding: 40px;
+	color: #718096;
+	font-size: 16px;
+}
+
+.error-notification {
+	background-color: #fed7d7;
+	color: #c53030;
+	padding: 15px 20px;
+	border-radius: 8px;
+	display: flex;
+	align-items: center;
+	gap: 15px;
+	margin-top: 20px;
+	animation: slideInUp 0.3s ease-out;
+}
+
+.error-notification button {
+	background-color: transparent;
+	color: #c53030;
+	border: none;
+	cursor: pointer;
+	font-weight: 600;
+	font-size: 14px;
+	margin-left: auto;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+	.management-header {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 15px;
+	}
+
+	.filters-container {
+		flex-direction: column;
+	}
+
+	.filter-input,
+	.filter-select {
+		width: 100%;
+		min-width: auto;
+	}
+
+	.form-row {
+		grid-template-columns: 1fr;
+	}
+
+	.actions-cell {
+		flex-direction: column;
+	}
+
+	.admin-table th,
+	.admin-table td {
+		padding: 8px 10px;
+		font-size: 12px;
+	}
+
+	.pagination-container {
+		flex-direction: column;
+		gap: 15px;
+		text-align: center;
+	}
+
+	.pagination {
+		justify-content: center;
+	}
+
+	.btn-primary,
+	.btn-edit,
+	.btn-delete {
+		padding: 8px 12px;
+		font-size: 13px;
+	}
+}

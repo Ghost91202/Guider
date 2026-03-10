@@ -1,0 +1,55 @@
+/* Import Tailwind CSS */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Global Design System */
+@import './styles/global.css';
+@import './styles/utilities.css';
+
+/* Ensure Inter font is available */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Override default browser styles */
+*,
+*::before,
+*::after {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+code {
+	font-family: 'Courier New', monospace;
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}
+
+/* Remove default button styles */
+button {
+	background: none;
+	border: none;
+	cursor: pointer;
+	font: inherit;
+}
+
+/* Remove default input styles */
+input,
+textarea,
+select {
+	font: inherit;
+}

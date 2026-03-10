@@ -1,0 +1,438 @@
+/* Available Roadmaps Styles */
+.available-roadmaps-container {
+	min-height: 100vh;
+	background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+	padding: 40px 20px;
+}
+
+.available-roadmaps-container.loading {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* Loading State */
+.loading-state {
+	text-align: center;
+	font-size: 18px;
+	color: #333;
+}
+
+.spinner {
+	font-size: 48px;
+	animation: spin 1s linear infinite;
+	margin-bottom: 20px;
+	color: #0ea5e9;
+}
+
+@keyframes spin {
+	from {
+		transform: rotate(0deg);
+	}
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Header */
+.roadmaps-header {
+	max-width: 1200px;
+	margin: 0 auto 60px;
+	background: white;
+	border-radius: 16px;
+	padding: 40px;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+}
+
+.header-content h1 {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	font-size: 36px;
+	color: #1e293b;
+	margin: 0 0 12px 0;
+}
+
+.header-icon {
+	font-size: 40px;
+	color: #0ea5e9;
+}
+
+.roadmaps-header p {
+	color: #64748b;
+	font-size: 16px;
+	margin: 0;
+}
+
+/* Experience Selector */
+.experience-selector-section {
+	max-width: 1200px;
+	margin: 0 auto 40px;
+}
+
+.experience-selector-section h2 {
+	color: #1e293b;
+	font-size: 20px;
+	margin-bottom: 20px;
+	font-weight: 600;
+}
+
+.experience-buttons {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+	gap: 16px;
+	max-width: 700px;
+}
+
+.experience-btn {
+	background: white;
+	border: 2px solid #e2e8f0;
+	border-radius: 12px;
+	padding: 20px;
+	cursor: pointer;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	transition: all 0.3s ease;
+	font-weight: 500;
+	color: #475569;
+}
+
+.experience-btn:hover {
+	border-color: #0ea5e9;
+	background: #f0f9ff;
+	transform: translateY(-2px);
+}
+
+.experience-btn.active {
+	border-color: #0ea5e9;
+	background: #0ea5e9;
+	color: white;
+	box-shadow: 0 8px 16px rgba(14, 165, 233, 0.3);
+}
+
+.experience-btn .icon {
+	font-size: 28px;
+}
+
+.experience-btn .label {
+	font-size: 14px;
+}
+
+/* Error State */
+.error-state {
+	max-width: 1200px;
+	margin: 60px auto;
+	background: #fee2e2;
+	border-radius: 12px;
+	padding: 40px;
+	text-align: center;
+}
+
+.error-icon {
+	font-size: 48px;
+	color: #dc2626;
+	margin-bottom: 16px;
+}
+
+.error-state p {
+	color: #991b1b;
+	font-size: 16px;
+	margin-bottom: 20px;
+}
+
+.retry-btn {
+	background: #dc2626;
+	color: white;
+	border: none;
+	padding: 10px 24px;
+	border-radius: 8px;
+	cursor: pointer;
+	font-weight: 500;
+	transition: all 0.3s ease;
+}
+
+.retry-btn:hover {
+	background: #b91c1c;
+}
+
+/* Roadmaps Grid */
+.roadmaps-grid {
+	max-width: 1200px;
+	margin: 0 auto;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+	gap: 24px;
+}
+
+/* Roadmap Card */
+.roadmap-card {
+	background: white;
+	border-radius: 16px;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+	overflow: hidden;
+	transition: all 0.3s ease;
+	display: flex;
+	flex-direction: column;
+}
+
+.roadmap-card:hover {
+	transform: translateY(-8px);
+	box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Card Header */
+.card-header {
+	padding: 24px;
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 16px;
+}
+
+.header-info h3 {
+	margin: 0 0 8px 0;
+	font-size: 20px;
+	color: #1e293b;
+	font-weight: 600;
+}
+
+.card-description {
+	margin: 0;
+	color: #64748b;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+/* Experience Badge */
+.experience-badge {
+	background: #f1f5f9;
+	padding: 8px 12px;
+	border-radius: 20px;
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+	white-space: nowrap;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.experience-badge.beginner {
+	background: #dcfce7;
+	color: #166534;
+}
+
+.experience-badge.intermediate {
+	background: #fef3c7;
+	color: #92400e;
+}
+
+.experience-badge.advanced {
+	background: #fed7aa;
+	color: #92400e;
+}
+
+.experience-badge.expert {
+	background: #fecaca;
+	color: #7f1d1d;
+}
+
+/* Experience Details */
+.experience-details {
+	padding: 0 24px;
+	border-top: 1px solid #e2e8f0;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+.detail-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 12px 0;
+	font-size: 14px;
+}
+
+.detail-row .label {
+	color: #64748b;
+	font-weight: 500;
+}
+
+.detail-row .value {
+	color: #0ea5e9;
+	font-weight: 600;
+}
+
+/* Focus Areas */
+.focus-areas {
+	padding: 24px;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+.focus-areas h4 {
+	margin: 0 0 12px 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: #1e293b;
+}
+
+.focus-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.tag {
+	background: #f1f5f9;
+	color: #475569;
+	padding: 6px 12px;
+	border-radius: 6px;
+	font-size: 12px;
+	font-weight: 500;
+}
+
+/* Key Skills */
+.key-skills {
+	padding: 24px;
+	border-bottom: 1px solid #e2e8f0;
+	flex-grow: 1;
+}
+
+.key-skills h4 {
+	margin: 0 0 12px 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: #1e293b;
+}
+
+.skill-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.skill {
+	background: #eff6ff;
+	color: #0369a1;
+	padding: 6px 12px;
+	border-radius: 6px;
+	font-size: 12px;
+	font-weight: 500;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.skill-icon {
+	font-size: 14px;
+}
+
+/* Start Button */
+.start-btn {
+	margin: 24px;
+	background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+	color: white;
+	border: none;
+	padding: 12px 24px;
+	border-radius: 8px;
+	font-weight: 600;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	transition: all 0.3s ease;
+	font-size: 15px;
+}
+
+.start-btn:hover {
+	transform: translateX(4px);
+	box-shadow: 0 8px 16px rgba(14, 165, 233, 0.4);
+}
+
+.btn-icon {
+	font-size: 16px;
+}
+
+/* Empty State */
+.empty-state {
+	max-width: 1200px;
+	margin: 60px auto;
+	text-align: center;
+	padding: 80px 40px;
+	background: white;
+	border-radius: 16px;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+}
+
+.empty-icon {
+	font-size: 64px;
+	color: #cbd5e1;
+	margin-bottom: 24px;
+}
+
+.empty-state h3 {
+	margin: 0 0 12px 0;
+	font-size: 24px;
+	color: #1e293b;
+}
+
+.empty-state p {
+	color: #64748b;
+	font-size: 16px;
+	margin-bottom: 24px;
+}
+
+.refresh-btn {
+	background: #0ea5e9;
+	color: white;
+	border: none;
+	padding: 10px 24px;
+	border-radius: 8px;
+	cursor: pointer;
+	font-weight: 500;
+	transition: all 0.3s ease;
+}
+
+.refresh-btn:hover {
+	background: #0284c7;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+	.available-roadmaps-container {
+		padding: 20px 12px;
+	}
+
+	.roadmaps-header {
+		padding: 24px 16px;
+		margin-bottom: 40px;
+	}
+
+	.header-content h1 {
+		font-size: 24px;
+	}
+
+	.experience-buttons {
+		grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+	}
+
+	.roadmaps-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.card-header {
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.experience-badge {
+		align-self: flex-start;
+	}
+
+	.roadmap-card {
+		margin: 0 12px;
+	}
+}

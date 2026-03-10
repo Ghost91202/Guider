@@ -1,0 +1,261 @@
+/* Global Utility Classes - Minimal Design System */
+
+/* Animations */
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes slideIn {
+	from {
+		opacity: 0;
+		transform: translateX(-8px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+@keyframes spin {
+	from {
+		transform: rotate(0deg);
+	}
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.animate-fade-in {
+	animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-in {
+	animation: slideIn 0.3s ease-out;
+}
+
+.animate-spin {
+	animation: spin 1s linear infinite;
+}
+
+/* Responsive containers */
+.container-sm {
+	max-width: 640px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.container-md {
+	max-width: 768px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.container-lg {
+	max-width: 1024px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.container-xl {
+	max-width: 1280px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* Responsive padding */
+@media (max-width: 640px) {
+	.px-responsive {
+		padding-left: 1rem;
+		padding-right: 1rem;
+	}
+
+	.py-responsive {
+		padding-top: 1rem;
+		padding-bottom: 1rem;
+	}
+
+	.gap-responsive {
+		gap: 0.75rem;
+	}
+}
+
+@media (min-width: 641px) {
+	.px-responsive {
+		padding-left: 1.5rem;
+		padding-right: 1.5rem;
+	}
+
+	.py-responsive {
+		padding-top: 1.5rem;
+		padding-bottom: 1.5rem;
+	}
+
+	.gap-responsive {
+		gap: 1rem;
+	}
+}
+
+/* Grid utilities */
+.grid-cols-responsive {
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+	.grid-cols-responsive {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (min-width: 1024px) {
+	.grid-cols-responsive {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+/* Accessibility */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border-width: 0;
+}
+
+/* Focus ring */
+.focus-ring {
+	outline: 2px solid transparent;
+	outline-offset: 2px;
+}
+
+.focus-visible {
+	outline: 2px solid var(--color-accent, #0066FF);
+	outline-offset: 2px;
+}
+
+/* Smooth scrolling */
+.scroll-smooth {
+	scroll-behavior: smooth;
+}
+
+/* Text truncation */
+.truncate {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.line-clamp-2 {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.line-clamp-3 {
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+/* Flex utilities */
+.flex-center {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.flex-between {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+/* Print utilities */
+@media print {
+	.no-print {
+		display: none !important;
+	}
+}
+
+/* Dark mode support (when needed in future) */
+@media (prefers-color-scheme: dark) {
+	:root {
+		color-scheme: dark;
+	}
+}
+
+/* Prevent horizontal overflow */
+html,
+body {
+	overflow-x: hidden;
+	max-width: 100%;
+}
+
+/* Better form styling */
+input,
+textarea,
+select {
+	font-family: inherit;
+	font-size: inherit;
+}
+
+/* Smooth transitions for interactive elements */
+button,
+a,
+input:not([type="submit"]),
+[role="button"] {
+	transition: all 0.2s ease;
+}
+
+/* Link styling */
+a {
+	color: #0066FF;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus-visible {
+	outline: 2px solid #0066FF;
+	outline-offset: 2px;
+}
+
+/* Disabled state */
+:disabled,
+[disabled],
+.disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+/* Empty state styling */
+.empty-state {
+	text-align: center;
+	padding: 3rem 1rem;
+	color: #6B7280;
+}
+
+.empty-state svg {
+	opacity: 0.5;
+	margin-bottom: 1rem;
+}

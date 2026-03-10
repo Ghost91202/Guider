@@ -1,0 +1,378 @@
+/* ============================================
+   BULK UPLOAD CONTAINER
+   ============================================ */
+
+.bulk-upload-container {
+	max-width: 1000px;
+	margin: 0 auto;
+}
+
+.bulk-upload-container h2 {
+	font-size: 22px;
+	font-weight: 600;
+	color: #1a202c;
+	margin-bottom: 25px;
+}
+
+.bulk-upload-content {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 25px;
+}
+
+/* ============================================
+   CARDS
+   ============================================ */
+
+.upload-instructions,
+.upload-form-card,
+.templates-card,
+.result-card,
+.error-card {
+	background: white;
+	border-radius: 10px;
+	padding: 25px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.upload-instructions h3,
+.upload-form-card h3,
+.templates-card h3,
+.result-card h3,
+.error-card h3 {
+	font-size: 16px;
+	font-weight: 600;
+	color: #1a202c;
+	margin-top: 0;
+	margin-bottom: 15px;
+}
+
+.upload-instructions ul {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.upload-instructions li {
+	padding: 10px 0;
+	color: #4a5568;
+	font-size: 14px;
+	border-bottom: 1px solid #edf2f7;
+}
+
+.upload-instructions li:last-child {
+	border-bottom: none;
+}
+
+.upload-instructions li:before {
+	content: '✓ ';
+	color: #48bb78;
+	font-weight: 600;
+	margin-right: 8px;
+}
+
+/* ============================================
+   UPLOAD FORM
+   ============================================ */
+
+.upload-form {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.upload-form .form-group {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.upload-form label {
+	font-size: 14px;
+	font-weight: 600;
+	color: #2d3748;
+}
+
+.upload-form select {
+	padding: 10px 12px;
+	border: 1px solid #cbd5e0;
+	border-radius: 6px;
+	font-size: 14px;
+	font-family: inherit;
+	background-color: white;
+}
+
+.upload-form select:focus {
+	outline: none;
+	border-color: #667eea;
+	box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* ============================================
+   FILE INPUT
+   ============================================ */
+
+.file-input-wrapper {
+	position: relative;
+}
+
+#file-input {
+	display: none;
+}
+
+.file-input-label {
+	display: block;
+	padding: 40px 20px;
+	border: 2px dashed #cbd5e0;
+	border-radius: 8px;
+	text-align: center;
+	background-color: #f7fafc;
+	cursor: pointer;
+	font-size: 14px;
+	color: #4a5568;
+	font-weight: 500;
+	transition: all 0.2s ease;
+}
+
+.file-input-label:hover {
+	border-color: #667eea;
+	background-color: #edf2f7;
+	color: #667eea;
+}
+
+.file-input-wrapper input:focus+.file-input-label {
+	border-color: #667eea;
+	box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.file-input-wrapper input:valid+.file-input-label {
+	border-color: #48bb78;
+	color: #22543d;
+	background-color: #f0fdf4;
+}
+
+/* ============================================
+   UPLOAD BUTTON
+   ============================================ */
+
+.btn-upload {
+	padding: 12px 20px;
+	background-color: #667eea;
+	color: white;
+	border: none;
+	border-radius: 6px;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 600;
+	transition: all 0.2s ease;
+	align-self: stretch;
+}
+
+.btn-upload:hover:not(:disabled) {
+	background-color: #5568d3;
+	transform: translateY(-2px);
+	box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.btn-upload:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+/* ============================================
+   TEMPLATES
+   ============================================ */
+
+.templates-grid {
+	display: grid;
+	gap: 20px;
+}
+
+.template-option {
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	padding: 15px;
+	background-color: #f7fafc;
+}
+
+.template-option h4 {
+	margin: 0 0 12px 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: #2d3748;
+}
+
+.template-buttons {
+	display: flex;
+	gap: 8px;
+}
+
+.btn-template {
+	flex: 1;
+	padding: 8px 12px;
+	background-color: white;
+	border: 1px solid #cbd5e0;
+	border-radius: 6px;
+	cursor: pointer;
+	font-size: 13px;
+	font-weight: 500;
+	color: #4a5568;
+	transition: all 0.2s ease;
+}
+
+.btn-template:hover {
+	background-color: #667eea;
+	color: white;
+	border-color: #667eea;
+}
+
+/* ============================================
+   RESULT CARD
+   ============================================ */
+
+.result-card {
+	grid-column: 1 / -1;
+}
+
+.result-card.success {
+	border-left: 4px solid #48bb78;
+}
+
+.result-card.has-errors {
+	border-left: 4px solid #ed8936;
+}
+
+.result-summary {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 15px;
+	margin-bottom: 20px;
+	padding-bottom: 20px;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+.result-stat {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	text-align: center;
+}
+
+.stat-label {
+	font-size: 12px;
+	color: #718096;
+	text-transform: uppercase;
+	font-weight: 600;
+}
+
+.stat-value {
+	font-size: 24px;
+	font-weight: 700;
+}
+
+.stat-value.inserted {
+	color: #48bb78;
+}
+
+.stat-value.failed {
+	color: #f56565;
+}
+
+.stat-value.total {
+	color: #667eea;
+}
+
+.result-errors {
+	background-color: #fff5f5;
+	border-radius: 6px;
+	padding: 15px;
+}
+
+.result-errors h4 {
+	margin: 0 0 10px 0;
+	font-size: 14px;
+	color: #c53030;
+}
+
+.result-errors ul {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.result-errors li {
+	padding: 6px 0;
+	font-size: 13px;
+	color: #a0302;
+	border-bottom: 1px solid #fed7d7;
+}
+
+.result-errors li:last-child {
+	border-bottom: none;
+}
+
+/* ============================================
+   ERROR CARD
+   ============================================ */
+
+.error-card {
+	grid-column: 1 / -1;
+	border-left: 4px solid #f56565;
+}
+
+.error-card p {
+	margin: 10px 0;
+	color: #c53030;
+	font-size: 14px;
+}
+
+.btn-close {
+	margin-top: 10px;
+	padding: 8px 16px;
+	background-color: #f56565;
+	color: white;
+	border: none;
+	border-radius: 6px;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 500;
+	transition: all 0.2s ease;
+}
+
+.btn-close:hover {
+	background-color: #e53e3e;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+	.bulk-upload-content {
+		grid-template-columns: 1fr;
+	}
+
+	.upload-instructions {
+		order: 2;
+	}
+
+	.upload-form-card {
+		order: 1;
+	}
+
+	.templates-card {
+		order: 3;
+	}
+
+	.result-summary {
+		grid-template-columns: 1fr;
+	}
+
+	.file-input-label {
+		padding: 30px 15px;
+	}
+
+	.template-option {
+		padding: 12px;
+	}
+}

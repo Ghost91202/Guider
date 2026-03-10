@@ -1,0 +1,37 @@
+{
+  "name": "naukri-server",
+  "version": "1.0.0",
+  "description": "Naukri clone backend",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon --watch src --exec node src/server.js",
+    "reset-db": "node reset-db.js",
+    "seed": "node seed-data.js",
+    "seed:career-roadmaps": "node seed-career-roadmaps.js",
+    "seed:ats": "node seed-ats.js",
+    "test:ats": "jest tests/ats.integration.test.js --forceExit",
+    "check": "node check-ats.js",
+    "ats:help": "node ats-helper.js help",
+    "ats:dashboard": "node ats-helper.js dashboard",
+    "ats:jobs": "node ats-helper.js jobs",
+    "ats:workflow": "node ats-helper.js workflow"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2",
+    "express-rate-limit": "^6.11.2",
+    "helmet": "^7.2.0",
+    "jsonwebtoken": "^9.0.0",
+    "mongoose": "^7.0.0",
+    "multer": "^2.1.1",
+    "papaparse": "^5.5.3",
+    "stripe": "^12.18.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.20"
+  }
+}

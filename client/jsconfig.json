@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "baseUrl": "src",
+    "paths": {
+      "@modules/*": ["modules/*"],
+      "@shared/*": ["shared/*"],
+      "@components/*": ["shared/components/*"],
+      "@layouts/*": ["shared/layouts/*"],
+      "@hooks/*": ["shared/hooks/*"],
+      "@utils/*": ["shared/utils/*"],
+      "@services/*": ["services/*"],
+      "@context/*": ["context/*"],
+      "@redux/*": ["redux/*"],
+      "@styles/*": ["styles/*"],
+      "@auth/*": ["modules/auth/*"],
+      "@learning/*": ["modules/learning-dashboard/*"],
+      "@recruiter/*": ["modules/recruiter/*"],
+      "@jobs/*": ["modules/job-dashboard/*"],
+      "@profile/*": ["modules/profile/*"]
+    }
+  }
+}

@@ -1,0 +1,124 @@
+/* Badge Component Styles */
+
+.badge {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-xs);
+	padding: 6px 12px;
+	border-radius: var(--radius-md);
+	font-weight: 600;
+	background-color: var(--bg-secondary);
+	color: var(--text-primary);
+	white-space: nowrap;
+}
+
+/* Size Variants */
+.badge-size-sm {
+	font-size: var(--text-body-xs);
+	padding: 4px 8px;
+	gap: 4px;
+}
+
+.badge-size-md {
+	font-size: var(--text-body-xs);
+	padding: 6px 12px;
+}
+
+.badge-size-lg {
+	font-size: var(--text-body-sm);
+	padding: 8px 16px;
+}
+
+/* Color Variants */
+
+/* Default Badge */
+.badge-default {
+	background-color: var(--bg-secondary);
+	color: var(--text-primary);
+	border: 1px solid var(--border-medium);
+}
+
+/* Success Badge */
+.badge-success {
+	background-color: rgba(16, 185, 129, 0.15);
+	color: var(--color-success);
+	border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+/* Warning Badge */
+.badge-warning {
+	background-color: rgba(245, 158, 11, 0.15);
+	color: var(--color-warning);
+	border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+/* Error Badge */
+.badge-error {
+	background-color: rgba(239, 68, 68, 0.15);
+	color: var(--color-error);
+	border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Info Badge */
+.badge-info {
+	background-color: rgba(59, 130, 246, 0.15);
+	color: var(--color-info);
+	border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+/* Accent Badge (MongoDB Green) */
+.badge-accent {
+	background-color: rgba(0, 237, 100, 0.15);
+	color: var(--color-mongo);
+	border: 1px solid rgba(0, 237, 100, 0.3);
+}
+
+/* Icon */
+.badge-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	line-height: 1;
+	font-size: 1em;
+}
+
+.badge-text {
+	flex: 1;
+}
+
+/* Close Button */
+.badge-close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+	padding: 0;
+	margin-left: var(--space-xs);
+	background: none;
+	border: none;
+	color: inherit;
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+	transition: all var(--transition-base);
+	border-radius: 2px;
+}
+
+.badge-close:hover {
+	opacity: 0.7;
+	background-color: rgba(0, 0, 0, 0.1);
+}
+
+.badge-close:focus {
+	outline: 2px solid var(--color-mongo);
+	outline-offset: -2px;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+	.badge-size-lg {
+		padding: 6px 12px;
+		font-size: var(--text-body-xs);
+	}
+}

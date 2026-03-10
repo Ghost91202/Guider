@@ -1,0 +1,457 @@
+import React, { useState } from 'react';
+import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
+import { FiUser, FiBriefcase, FiBook, FiStar } from 'react-icons/fi';
+
+function ProfileSetup({ onSave }) {
+  const [activeTab, setActiveTab] = useState('basic'); // 'basic', 'experience', 'education', 'skills'
+  // parse once and memoize so the object identity remains stable
+  const user = React.useMemo(() => JSON.parse(localStorage.getItem('user') || '{}'), []);
+  const [formData, setFormData] = useState({
+    title: '',
+    bio: '',
+    location: '',
+    resume: null,
+    profilePicture: null,
+    experience: [],
+    education: [],
+    skills: [],
+    // recruiter fields
+    companyName: '',
+    companyWebsite: ''
+  });
+  const [errors, setErrors] = useState({});
+  const navigate = useNavigate();
+  const token = localStorage.getItem('token');
+
+  // when editing, pre-fill fields from current profile (run once)
+  React.useEffect(() => {
+    if (user) {
+      setFormData({
+        title: user.title || '',
+        bio: user.bio || '',
+        location: user.location || '',
+        resume: null,
+        profilePicture: null,
+        experience: user.experience || [],
+        education: user.education || [],
+        skills: user.skills || [],
+        companyName: user.companyName || '',
+        companyWebsite: user.companyWebsite || ''
+      });
+    }
+  }, []);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+    setErrors({ ...errors, [name]: '' });
+  };
+
+  const handleFileChange = (e) => {
+    const { name, files } = e.target;
+    if (files[0]) {
+      setFormData({ ...formData, [name]: files[0] });
+    }
+  };
+
+  const addExperience = () => {
+    setFormData({
+      ...formData,
+      experience: [...formData.experience, { company: '', position: '', startDate: '', endDate: '', description: '' }]
+    });
+  };
+
+  const updateExperience = (index, field, value) => {
+    const updated = [...formData.experience];
+    updated[index][field] = value;
+    setFormData({ ...formData, experience: updated });
+  };
+
+  const removeExperience = (index) => {
+    setFormData({
+      ...formData,
+      experience: formData.experience.filter((_, i) => i !== index)
+    });
+  };
+
+  const addEducation = () => {
+    setFormData({
+      ...formData,
+      education: [...formData.education, { school: '', degree: '', field: '', graduationDate: '' }]
+    });
+  };
+
+  const updateEducation = (index, field, value) => {
+    const updated = [...formData.education];
+    updated[index][field] = value;
+    setFormData({ ...formData, education: updated });
+  };
+
+  const removeEducation = (index) => {
+    setFormData({
+      ...formData,
+      education: formData.education.filter((_, i) => i !== index)
+    });
+  };
+
+  const addSkill = () => {
+    const skill = prompt('Enter skill name:');
+    if (skill && skill.trim()) {
+      setFormData({
+        ...formData,
+        skills: [...formData.skills, skill.trim()]
+      });
+    }
+  };
+
+  const removeSkill = (index) => {
+    setFormData({
+      ...formData,
+      skills: formData.skills.filter((_, i) => i !== index)
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const newErrors = {};
+
+    if (activeTab === 'basic' && !formData.title.trim()) {
+      newErrors.title = 'Professional title is required';
+    }
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+
+    try {
+      const formDataToSend = new FormData();
+      formDataToSend.append('title', formData.title);
+      formDataToSend.append('bio', formData.bio);
+      formDataToSend.append('location', formData.location);
+      if (formData.resume) formDataToSend.append('resume', formData.resume);
+      if (formData.profilePicture) formDataToSend.append('profilePicture', formData.profilePicture);
+      formDataToSend.append('experience', JSON.stringify(formData.experience));
+      formDataToSend.append('education', JSON.stringify(formData.education));
+      formDataToSend.append('skills', JSON.stringify(formData.skills));
+      if (user.role === 'recruiter') {
+        formDataToSend.append('companyName', formData.companyName);
+        formDataToSend.append('companyWebsite', formData.companyWebsite);
+      }
+
+      const res = await axios.put('http://localhost:5000/api/profile', formDataToSend, {
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'multipart/form-data' }
+      });
+
+      localStorage.setItem('user', JSON.stringify(res.data.user));
+      alert('Profile updated successfully!');
+      if (onSave) {
+        onSave(res.data.user);
+      } else {
+        navigate('/candidate-dashboard');
+      }
+    } catch (err) {
+      console.error('Profile update error:', err.response?.data || err.message);
+      setErrors({ submit: err.response?.data?.message || 'Failed to update profile' });
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 py-12 px-4">
+      <div className="max-w-3xl mx-auto bg-white rounded shadow-md p-8">
+        <h1 className="text-3xl font-bold mb-8">Complete Your Profile</h1>
+
+        <div className="flex border-b mb-6">
+          {['basic', 'experience', 'education', 'skills'].map((tab) => {
+            let Icon = null;
+            switch (tab) {
+              case 'basic':
+                Icon = FiUser;
+                break;
+              case 'experience':
+                Icon = FiBriefcase;
+                break;
+              case 'education':
+                Icon = FiBook;
+                break;
+              case 'skills':
+                Icon = FiStar;
+                break;
+              default:
+                break;
+            }
+            return (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`px-4 py-2 font-semibold capitalize flex items-center gap-1 ${
+                  activeTab === tab ? 'border-b-2 border-blue-500 text-blue-500' : 'text-gray-600'
+                }`}
+              >
+                {Icon && <Icon />}
+                {tab}
+              </button>
+            );
+          })}
+        </div>
+
+        {errors.submit && <div className="mb-4 p-3 bg-red-100 text-red-700 rounded">{errors.submit}</div>}
+
+        <form onSubmit={handleSubmit}>
+          {/* BASIC INFO TAB */}
+          {activeTab === 'basic' && (
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium mb-2">Professional Title *</label>
+                <input
+                  type="text"
+                  name="title"
+                  placeholder="e.g., Senior Software Engineer"
+                  value={formData.title}
+                  onChange={handleChange}
+                  className="w-full px-4 py-2 border rounded focus:outline-none focus:border-blue-500"
+                />
+                {errors.title && <p className="text-red-600 text-sm mt-1">{errors.title}</p>}
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium mb-2">Bio</label>
+                <textarea
+                  name="bio"
+                  placeholder="Tell us about yourself..."
+                  value={formData.bio}
+                  onChange={handleChange}
+                  rows="4"
+                  className="w-full px-4 py-2 border rounded focus:outline-none focus:border-blue-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium mb-2">Location</label>
+                <input
+                  type="text"
+                  name="location"
+                  placeholder="e.g., San Francisco, CA"
+                  value={formData.location}
+                  onChange={handleChange}
+                  className="w-full px-4 py-2 border rounded focus:outline-none focus:border-blue-500"
+                />
+              </div>
+
+              {user.role === 'recruiter' && (
+                <>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Company Name</label>
+                    <input
+                      type="text"
+                      name="companyName"
+                      value={formData.companyName}
+                      onChange={handleChange}
+                      className="w-full px-4 py-2 border rounded focus:outline-none focus:border-blue-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Company Website</label>
+                    <input
+                      type="text"
+                      name="companyWebsite"
+                      value={formData.companyWebsite}
+                      onChange={handleChange}
+                      className="w-full px-4 py-2 border rounded focus:outline-none focus:border-blue-500"
+                    />
+                  </div>
+                </>
+              )}
+
+              <div>
+                <label className="block text-sm font-medium mb-2">Profile Picture</label>
+                <input
+                  type="file"
+                  name="profilePicture"
+                  accept="image/*"
+                  onChange={handleFileChange}
+                  className="w-full px-4 py-2 border rounded"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium mb-2">Resume/CV</label>
+                <input
+                  type="file"
+                  name="resume"
+                  accept=".pdf,.doc,.docx"
+                  onChange={handleFileChange}
+                  className="w-full px-4 py-2 border rounded"
+                />
+              </div>
+            </div>
+          )}
+
+          {/* EXPERIENCE TAB */}
+          {activeTab === 'experience' && (
+            <div className="space-y-4">
+              <button
+                type="button"
+                onClick={addExperience}
+                className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 font-semibold mb-4"
+              >
+                + Add Experience
+              </button>
+
+              {formData.experience.map((exp, idx) => (
+                <div key={idx} className="p-4 border rounded bg-gray-50">
+                  <div className="grid grid-cols-2 gap-4">
+                    <input
+                      type="text"
+                      placeholder="Company"
+                      value={exp.company}
+                      onChange={(e) => updateExperience(idx, 'company', e.target.value)}
+                      className="col-span-2 px-4 py-2 border rounded focus:outline-none focus:border-blue-500"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Position"
+                      value={exp.position}
+                      onChange={(e) => updateExperience(idx, 'position', e.target.value)}
+                      className="col-span-2 px-4 py-2 border rounded focus:outline-none focus:border-blue-500"
+                    />
+                    <input
+                      type="date"
+                      placeholder="Start Date"
+                      value={exp.startDate}
+                      onChange={(e) => updateExperience(idx, 'startDate', e.target.value)}
+                      className="px-4 py-2 border rounded focus:outline-none focus:border-blue-500"
+                    />
+                    <input
+                      type="date"
+                      placeholder="End Date"
+                      value={exp.endDate}
+                      onChange={(e) => updateExperience(idx, 'endDate', e.target.value)}
+                      className="px-4 py-2 border rounded focus:outline-none focus:border-blue-500"
+                    />
+                    <textarea
+                      placeholder="Description"
+                      value={exp.description}
+                      onChange={(e) => updateExperience(idx, 'description', e.target.value)}
+                      rows="3"
+                      className="col-span-2 px-4 py-2 border rounded focus:outline-none focus:border-blue-500"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => removeExperience(idx)}
+                    className="mt-2 bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
+                  >
+                    Remove
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* EDUCATION TAB */}
+          {activeTab === 'education' && (
+            <div className="space-y-4">
+              <button
+                type="button"
+                onClick={addEducation}
+                className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 font-semibold mb-4"
+              >
+                + Add Education
+              </button>
+
+              {formData.education.map((edu, idx) => (
+                <div key={idx} className="p-4 border rounded bg-gray-50">
+                  <div className="grid grid-cols-2 gap-4">
+                    <input
+                      type="text"
+                      placeholder="School/University"
+                      value={edu.school}
+                      onChange={(e) => updateEducation(idx, 'school', e.target.value)}
+                      className="col-span-2 px-4 py-2 border rounded focus:outline-none focus:border-blue-500"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Degree"
+                      value={edu.degree}
+                      onChange={(e) => updateEducation(idx, 'degree', e.target.value)}
+                      className="px-4 py-2 border rounded focus:outline-none focus:border-blue-500"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Field of Study"
+                      value={edu.field}
+                      onChange={(e) => updateEducation(idx, 'field', e.target.value)}
+                      className="px-4 py-2 border rounded focus:outline-none focus:border-blue-500"
+                    />
+                    <input
+                      type="date"
+                      placeholder="Graduation Date"
+                      value={edu.graduationDate}
+                      onChange={(e) => updateEducation(idx, 'graduationDate', e.target.value)}
+                      className="col-span-2 px-4 py-2 border rounded focus:outline-none focus:border-blue-500"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => removeEducation(idx)}
+                    className="mt-2 bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
+                  >
+                    Remove
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* SKILLS TAB */}
+          {activeTab === 'skills' && (
+            <div className="space-y-4">
+              <button
+                type="button"
+                onClick={addSkill}
+                className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 font-semibold mb-4"
+              >
+                + Add Skill
+              </button>
+
+              <div className="flex flex-wrap gap-2">
+                {formData.skills.map((skill, idx) => (
+                  <div key={idx} className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full flex items-center gap-2">
+                    <span>{skill}</span>
+                    <button
+                      type="button"
+                      onClick={() => removeSkill(idx)}
+                      className="font-bold text-red-600 hover:text-red-800"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="mt-8 flex gap-4">
+            <button
+              type="submit"
+              className="flex-1 bg-blue-500 text-white py-2 rounded hover:bg-blue-600 font-semibold"
+            >
+              Save & Continue
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/')}
+              className="flex-1 bg-gray-300 text-gray-700 py-2 rounded hover:bg-gray-400"
+            >
+              Skip for Now
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+export default ProfileSetup;

@@ -1,0 +1,260 @@
+/* Job Roadmaps Integration Styles */
+.job-roadmaps-integration {
+	width: 100%;
+}
+
+/* Experience Roadmaps Section */
+.experience-roadmaps-section {
+	background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+	padding: 40px 20px;
+	margin-bottom: 40px;
+	border-radius: 16px;
+}
+
+.experience-cta-container {
+	max-width: 1200px;
+	margin: 0 auto;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 40px;
+}
+
+.experience-cta-content {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.cta-icon {
+	width: 60px;
+	height: 60px;
+	background: rgba(255, 255, 255, 0.2);
+	border-radius: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 28px;
+	color: white;
+	backdrop-filter: blur(10px);
+}
+
+.cta-text h2 {
+	margin: 0 0 8px 0;
+	font-size: 28px;
+	color: white;
+	font-weight: 700;
+}
+
+.cta-text p {
+	margin: 0;
+	color: rgba(255, 255, 255, 0.9);
+	font-size: 15px;
+	line-height: 1.6;
+	max-width: 500px;
+}
+
+.explore-btn {
+	background: white;
+	color: #0ea5e9;
+	border: none;
+	padding: 12px 28px;
+	border-radius: 8px;
+	cursor: pointer;
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	transition: all 0.3s ease;
+	width: fit-content;
+	font-size: 15px;
+}
+
+.explore-btn:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+	background: #f0f9ff;
+}
+
+.btn-icon {
+	font-size: 18px;
+}
+
+.btn-arrow {
+	font-size: 16px;
+	transition: transform 0.3s ease;
+}
+
+.explore-btn:hover .btn-arrow {
+	transform: translateX(4px);
+}
+
+/* Visual Element */
+.cta-visual {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.level-indicators {
+	display: flex;
+	gap: 16px;
+	align-items: center;
+	justify-content: center;
+}
+
+.level-dot {
+	width: 70px;
+	height: 70px;
+	border-radius: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 36px;
+	background: rgba(255, 255, 255, 0.15);
+	backdrop-filter: blur(10px);
+	border: 2px solid rgba(255, 255, 255, 0.3);
+	transition: all 0.3s ease;
+}
+
+.level-dot:hover {
+	transform: scale(1.1) translateY(-4px);
+	background: rgba(255, 255, 255, 0.25);
+	border-color: rgba(255, 255, 255, 0.5);
+}
+
+.level-dot.beginner {
+	animation: float 3s ease-in-out infinite;
+}
+
+.level-dot.intermediate {
+	animation: float 3s ease-in-out infinite 0.3s;
+}
+
+.level-dot.advanced {
+	animation: float 3s ease-in-out infinite 0.6s;
+}
+
+.level-dot.expert {
+	animation: float 3s ease-in-out infinite 0.9s;
+}
+
+@keyframes float {
+
+	0%,
+	100% {
+		transform: translateY(0px);
+	}
+
+	50% {
+		transform: translateY(-8px);
+	}
+}
+
+/* Original Roadmaps */
+.original-roadmaps {
+	width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+	.experience-cta-container {
+		gap: 20px;
+	}
+
+	.cta-text h2 {
+		font-size: 24px;
+	}
+
+	.cta-text p {
+		font-size: 14px;
+	}
+
+	.level-dot {
+		width: 60px;
+		height: 60px;
+		font-size: 28px;
+	}
+}
+
+@media (max-width: 768px) {
+	.experience-roadmaps-section {
+		padding: 30px 16px;
+		margin-bottom: 30px;
+	}
+
+	.experience-cta-container {
+		flex-direction: column;
+		gap: 30px;
+	}
+
+	.cta-text h2 {
+		font-size: 22px;
+	}
+
+	.cta-text p {
+		font-size: 14px;
+	}
+
+	.cta-visual {
+		width: 100%;
+	}
+
+	.level-indicators {
+		width: 100%;
+		justify-content: space-around;
+	}
+
+	.level-dot {
+		width: 56px;
+		height: 56px;
+		font-size: 24px;
+	}
+
+	.explore-btn {
+		width: 100%;
+		justify-content: center;
+	}
+}
+
+@media (max-width: 480px) {
+	.experience-roadmaps-section {
+		padding: 20px 12px;
+		margin-bottom: 20px;
+	}
+
+	.experience-cta-content {
+		gap: 16px;
+	}
+
+	.cta-text h2 {
+		font-size: 20px;
+	}
+
+	.cta-text p {
+		font-size: 13px;
+	}
+
+	.cta-icon {
+		width: 50px;
+		height: 50px;
+		font-size: 24px;
+	}
+
+	.level-indicators {
+		gap: 8px;
+	}
+
+	.level-dot {
+		width: 48px;
+		height: 48px;
+		font-size: 20px;
+	}
+
+	.explore-btn {
+		font-size: 14px;
+		padding: 10px 20px;
+	}
+}
